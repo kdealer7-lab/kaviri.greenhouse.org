@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenhouse Project | School Science</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2e7d32;
+            --secondary: #4caf50;
+            --accent: #8bc34a;
+            --light: #e8f5e9;
+            --dark: #1b5e20;
+            --text: #333;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        nav li {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            display: block;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--primary);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+            background-color: white;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        section:nth-child(even) {
+            background-color: var(--light);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem;
+        }
+
+        /* Card Layout */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        /* Experiment Section */
+        .experiment {
+            background-color: #e3f2fd;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border-left: 4px solid #2196f3;
+        }
+
+        /* Data Visualization */
+        .data-viz {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .viz-item {
+            text-align: center;
+            margin: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>Greenhouses & The Greenhouse Effect</h1>
+            <p>A School Science Project Exploring Plant Growth and Climate Science</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#greenhouse-build">Building a Greenhouse</a></li>
+            <li><a href="#greenhouse-effect">Greenhouse Effect</a></li>
+            <li><a href="#comparison">Comparison</a></li>
+            <li><a href="#experiments">Experiments</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Introduction Section -->
+        <section id="introduction">
+            <h2>Introduction</h2>
+            <p>This project explores the fascinating connection between small-scale greenhouses used for gardening and the planetary greenhouse effect that regulates Earth's climate. Understanding both concepts helps us appreciate how energy from the sun interacts with different environments.</p>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Physical Greenhouse</h3>
+                        <p>A structure with transparent walls and roof for growing plants in controlled conditions.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Greenhouse Effect</h3>
+                        <p>A natural process where gases in Earth's atmosphere trap heat, making the planet habitable.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Building a Greenhouse Section -->
+        <section id="greenhouse-build">
+            <h2>Building a Model Greenhouse</h2>
+            
+            <h3>Materials Needed</h3>
+            <ul>
+                <li>Clear plastic storage container or old windows</li>
+                <li>Wooden sticks/PVC pipes for frame</li>
+                <li>Clear plastic wrap or polycarbonate sheets</li>
+                <li>Soil, small plants, thermometer</li>
+                <li>Tape, glue, scissors</li>
+                <li>Optional: Automatic vent opener, mini fan</li>
+            </ul>
+            
+            <h3>Construction Steps</h3>
+            <ol>
+                <li><strong>Design Planning:</strong> Sketch your greenhouse design</li>
+                <li><strong>Frame Assembly:</strong> Build the basic structure</li>
+                <li><strong>Adding Walls/Roof:</strong> Attach transparent covering</li>
+                <li><strong>Ventilation System:</strong> Create openable windows</li>
+                <li><strong>Testing:</strong> Place plants inside and monitor temperature</li>
+            </ol>
+            
+            <h3>Data Recording Table</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Outside Temp</th>
+                        <th>Inside Temp</th>
+                        <th>Plant Growth</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Day 1</td>
+                        <td>9:00 AM</td>
+                        <td>18°C</td>
+                        <td>22°C</td>
+                        <td>Seedlings planted</td>
+                        <td>Sunny morning</td>
+                    </tr>
+                    <tr>
+                        <td>Day 1</td>
+                        <td>12:00 PM</td>
+                        <td>24°C</td>
+                        <td>32°C</td>
+                        <td>-</td>
+                        <td>Vents opened to prevent overheating</td>
+                    </tr>
+                    <tr>
+                        <td>Day 2</td>
+                        <td>9:00 AM</td>
+                        <td>16°C</td>
+                        <td>20°C</td>
+                        <td>No visible change</td>
+                        <td>Cloudy day</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Greenhouse Effect Section -->
+        <section id="greenhouse-effect">
+            <h2>The Greenhouse Effect</h2>
+            
+            <h3>How It Works</h3>
+            <ol>
+                <li><strong>Solar Radiation:</strong> Sun sends shortwave radiation to Earth</li>
+                <li><strong>Absorption & Re-radiation:</strong> Earth absorbs energy and re-emits as infrared heat</li>
+                <li><strong>Greenhouse Gases:</strong> Gases like CO₂, methane trap some outgoing heat</li>
+                <li><strong>Enhanced Effect:</strong> Human activities increase GHG concentrations</li>
+            </ol>
+            
+            <h3>Key Greenhouse Gases</h3>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-content">
+                        <h4>Carbon Dioxide (CO₂)</h4>
+                        <p>Sources: Burning fossil fuels, deforestation</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h4>Methane (CH₄)</h4>
+                        <p>Sources: Livestock, landfills, natural gas</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h4>Nitrous Oxide (N₂O)</h4>
+                        <p>Sources: Agriculture, industrial processes</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Section -->
+        <section id="comparison">
+            <h2>Comparison: Physical vs. Planetary</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Physical Greenhouse</th>
+                        <th>Earth's Greenhouse Effect</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Covering</strong></td>
+                        <td>Glass/plastic</td>
+                        <td>Atmosphere</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Heat Trapping</strong></td>
+                        <td>Prevents convection</td>
+                        <td>GHG absorb infrared radiation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Purpose</strong></td>
+                        <td>Grow plants</td>
+                        <td>Keep Earth warm</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Problems</strong></td>
+                        <td>Can overheat</td>
+                        <td>Global warming</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="data-viz">
+                <div class="viz-item">
+                    <h4>Temperature Difference</h4>
+                    <p>+5°C to +15°C</p>
+                    <p><small>Inside vs. Outside Greenhouse</small></p>
+                </div>
+                <div class="viz-item">
+                    <h4>Global Temp Increase</h4>
+                    <p>+1.1°C since 1880</p>
+                    <p><small>Due to Enhanced Greenhouse Effect</small></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experiments Section -->
+        <section id="experiments">
+            <h2>Hands-On Experiments</h2>
+            
+            <div class="experiment">
+                <h3>Experiment 1: Temperature Comparison</h3>
+                <p><strong>Procedure:</strong> Place thermometers in your model greenhouse and outside. Record temperatures every hour for 6 hours.</p>
+                <p><strong>Observation:</strong> Create a line graph showing the difference between inside and outside temperatures.</p>
+            </div>
+            
+            <div class="experiment">
+                <h3>Experiment 2: Plant Growth Comparison</h3>
+                <p><strong>Procedure:</strong> Grow identical plants inside and outside the greenhouse. Measure growth weekly.</p>
+                <p><strong>Observation:</strong> Compare growth rates, health, and yield of plants in different environments.</p>
+            </div>
+            
+            <div class="experiment">
+                <h3>Demonstration: Mini Greenhouse Effect</h3>
+                <p><strong>Procedure:</strong> Use two identical jars, one with added CO₂ (from baking soda + vinegar). Place thermometers in both and put in sunlight.</p>
+                <p><strong>Observation:</strong> Note which jar heats up faster and maintains heat longer.</p>
+            </div>
+        </section>
+
+        <!-- Conclusion Section -->
+        <section id="conclusion">
+            <h2>Conclusion & Environmental Impact</h2>
+            
+            <h3>Key Findings</h3>
+            <ul>
+                <li>Both physical greenhouses and the planetary greenhouse effect work by trapping heat</li>
+                <li>Greenhouses are useful for extending growing seasons and protecting plants</li>
+                <li>The enhanced greenhouse effect is causing global climate change</li>
+                <li>Understanding these principles helps us develop sustainable solutions</li>
+            </ul>
+            
+            <h3>Solutions & Recommendations</h3>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-content">
+                        <h4>Personal Actions</h4>
+                        <ul>
+                            <li>Use renewable energy</li>
+                            <li>Reduce, reuse, recycle</li>
+                            <li>Plant trees</li>
+                            <li>Support clean transportation</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h4>Global Solutions</h4>
+                        <ul>
+                            <li>International climate agreements</li>
+                            <li>Clean energy infrastructure</li>
+                            <li>Sustainable agriculture</li>
+                            <li>Carbon capture technologies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>School Science Project | Greenhouse & Greenhouse Effect</p>
+            <p>References: NASA Climate, National Geographic, Environmental Protection Agency</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for interactive elements
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Sample data visualization (could be expanded with charts.js)
+        console.log("Greenhouse Project Website Loaded");
+        
+        // Example: Temperature data for the greenhouse experiment
+        const temperatureData = {
+            times: ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM'],
+            outside: [18, 21, 24, 26, 25, 23],
+            inside: [22, 26, 31, 35, 33, 29]
+        };
+        
+        // This data could be used to create charts with a library like Chart.js
+    </script>
+</body>
+</html>
